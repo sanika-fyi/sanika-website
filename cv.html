@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>sanika | cv</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --text-muted: #656d76;
+      --text-dim: #9198a1;
+      --green: #1a7f37;
+      --accent: #0969da;
+      --accent-light: #dbeafe;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Source Code Pro', monospace; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; line-height: 1.7; }
+    nav { display: flex; align-items: center; gap: 2rem; padding: 1rem 2rem; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 100; }
+    .nav-home { color: var(--text-muted); text-decoration: none; font-weight: 400; font-size: 14px; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 13px; transition: color 0.15s; position: relative; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--text); font-weight: 500; }
+    .nav-links a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--text); }
+    main { max-width: 820px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+    .cmd-line { display: flex; align-items: baseline; gap: 0.6rem; margin: 2rem 0 1rem; animation: fadeIn 0.4s ease; }
+    .prompt-dollar { color: var(--text-dim); font-weight: 400; }
+    .cmd-name { color: var(--text); font-weight: 500; }
+    .cmd-arg { color: var(--accent); font-weight: 500; }
+    .cat-block { background: var(--surface); border-left: 2px solid var(--border); padding: 1rem 1.25rem; font-size: 13.5px; line-height: 1.85; animation: fadeIn 0.5s ease 0.1s both; }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      padding: 0.5rem 1.25rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 13px;
+      font-family: 'Source Code Pro', monospace;
+      transition: background 0.15s;
+      animation: fadeIn 0.5s ease 0.2s both;
+    }
+    .download-btn:hover { background: #bfdbfe; }
+    .cursor { display: inline-block; width: 8px; height: 14px; background: var(--text-muted); vertical-align: middle; margin-left: 2px; animation: blink 1.2s step-end infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 600px) { nav { gap: 1rem; padding: 0.75rem 1rem; } main { padding: 1.5rem 1rem 3rem; } }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-home">R&nbsp;[sanika]&nbsp;&gt;</a>
+  <ul class="nav-links">
+    <li><a href="index.html">about</a></li>
+    <li><a href="personal.html">personal</a></li>
+    <li><a href="blog.html">blog</a></li>
+    <li><a href="cv.html" class="active">cv</a></li>
+    <li><a href="contact.html">contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <div class="cmd-line">
+    <span class="prompt-dollar">&gt;</span>
+    <span class="cmd-name">download.file</span><span style="color:var(--text-dim)">(</span><span class="cmd-arg">url = "sanika_cv.pdf"</span><span style="color:var(--text-dim)">, destfile = </span><span class="cmd-arg">"local"</span><span style="color:var(--text-dim)">)</span>
+  </div>
+
+  <div class="cat-block">
+    My CV is available as a PDF download below.<br><br>
+    Last updated: <!-- e.g. March 2026 -->
+  </div>
+
+  <!-- Replace href="#" with the actual path to your PDF once uploaded -->
+  <a href="#" class="download-btn" download>
+    ↓ &nbsp;sanika_cv.pdf
+  </a>
+
+  <div class="cmd-line" style="margin-top: 2.5rem;">
+    <span class="prompt-dollar">&gt;</span>
+    <span class="cursor"></span>
+  </div>
+
+</main>
+</body>
+</html>
