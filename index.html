@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>sanika | R console</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f6f8fa;
+      --surface: #f6f8fa;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --text-muted: #656d76;
+      --text-dim: #9198a1;
+      --green: #1a7f37;
+      --red: #c0392b;
+      --yellow: #9a6700;
+      --blue: #0969da;
+      --accent: #0969da;
+      --accent-light: #dbeafe;
+      --orange: #bc4c00;
+      --prompt: #0969da;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Source Code Pro', monospace;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-home {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.15s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a.active {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--text);
+    }
+
+    .nav-toggle {
+      margin-left: auto;
+      width: 36px;
+      height: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .nav-toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+    }
+
+    /* OUTPUT BLOCK */
+    .output-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2.5rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .output-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .output-line {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .tag {
+      font-weight: 600;
+      font-size: 12px;
+      padding: 0 4px;
+    }
+
+    .tag-ok   { color: var(--green); }
+    .tag-info { color: var(--yellow); }
+
+    .output-line a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .output-line a:hover { text-decoration: underline; }
+
+    .output-line .dim { color: var(--text-muted); }
+
+    /* COMMAND LINE */
+    .cmd-line {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin: 2rem 0 1rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .prompt-dollar {
+      color: var(--text-dim);
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+
+    .cmd-name {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .cmd-arg {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* WHOIS BLOCK */
+    .whois-block {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      animation: fadeIn 0.5s ease 0.1s both;
+    }
+
+    .profile-photo {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 12px;
+    }
+
+    .whois-table {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.2rem 1rem;
+      align-content: start;
+      font-size: 13.5px;
+    }
+
+    .whois-key {
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .whois-val {
+      color: var(--text);
+    }
+
+    .whois-val .highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .whois-val .dot {
+      color: var(--text-dim);
+      margin: 0 0.3rem;
+    }
+
+    /* CAT BLOCK */
+    .cat-block {
+      background: var(--surface);
+      border-left: 2px solid var(--border);
+      padding: 1rem 1.25rem;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.85;
+      animation: fadeIn 0.5s ease 0.2s both;
+    }
+
+    /* SECTION */
+    .section {
+      margin-top: 1rem;
+      animation: fadeIn 0.5s ease 0.3s both;
+    }
+
+    /* CURSOR BLINK */
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: var(--text-muted);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 1.2s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SKILLS LIST */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill-tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 2px;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* LINKS */
+    .link-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .link-row a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .link-row a:hover {
+      border-color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .whois-block { flex-direction: column; }
+      .profile-photo { width: 100%; height: 200px; }
+      nav { gap: 1rem; padding: 0.75rem 1rem; }
+      main { padding: 1.5rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-home">R&nbsp;[sanika]&nbsp;&gt;</a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">about</a></li>
+    <li><a href="#">work</a></li>
+    <li><a href="#">blog</a></li>
+    <li><a href="#">cv</a></li>
+    <li><a href="#">contact</a></li>
+  </ul>
+  <div class="nav-toggle" title="Toggle dark mode"></div>
+</nav>
+
+<main>
+
+  <!-- OUTPUT BLOCK -->
+  <div class="output-block">
+    <div class="output-label">R version 4.4.1 (2024-06-14) -- "Race for Your Life"</div>
+    <div class="output-line"><span class="dim">Copyright (C) 2024 The R Foundation for Statistical Computing</span></div>
+    <div class="output-line"><span class="dim">Platform: sanika.fyi &nbsp;·&nbsp; 3 packages loaded &nbsp;·&nbsp; <a href="#">resume.pdf</a></span></div>
+    <div class="output-line" style="margin-top:0.4rem"><span class="tag tag-info">#</span> <span class="dim">Type <span style="color:var(--text)">demo()</span> for demos, <span style="color:var(--text)">help()</span> for on-line help, <span style="color:var(--text)">q()</span> to quit R.</span></div>
+  </div>
+
+  <!-- WHOIS -->
+  <div class="cmd-line">
+    <span class="prompt-dollar">&gt;</span>
+    <span class="cmd-name">readRDS</span><span style="color:var(--text-dim)">(</span><span class="cmd-arg">"sanika.rds"</span><span style="color:var(--text-dim)">)</span>
+  </div>
+
+  <div class="whois-block">
+    <!-- Replace the div below with an <img> tag pointing to your photo -->
+    <div class="profile-photo">[ photo ]</div>
+
+    <div class="whois-table">
+      <span class="whois-key">name</span>
+      <span class="whois-val">Sanika Tipre</span>
+
+      <span class="whois-key">role</span>
+      <span class="whois-val"><!-- Your role here --></span>
+
+      <span class="whois-key">org</span>
+      <span class="whois-val"><span class="highlight"><!-- Your org here --></span></span>
+
+      <span class="whois-key">education</span>
+      <span class="whois-val"><!-- e.g. CS · University Name --></span>
+
+      <span class="whois-key">focus</span>
+      <span class="whois-val"><!-- e.g. machine learning, systems, product --></span>
+    </div>
+  </div>
+
+  <!-- CAT ABOUT -->
+  <div class="cmd-line">
+    <span class="prompt-dollar">&gt;</span>
+    <span class="cmd-name">cat</span><span style="color:var(--text-dim)">(</span><span class="cmd-arg">about</span><span style="color:var(--text-dim)">)</span>
+  </div>
+
+  <div class="cat-block">
+    <!-- Replace with your own bio -->
+    Hi, I'm Sanika. [Write a short bio about yourself here — what you work on,
+    what you're interested in, and what you've done. 2–3 sentences is perfect.]
+  </div>
+
+  <!-- SKILLS -->
+  <div class="cmd-line">
+    <span class="prompt-dollar">&gt;</span>
+    <span class="cmd-name">skills</span><span style="color:var(--text-dim)"> &lt;- </span><span class="cmd-name">c</span><span style="color:var(--text-dim)">(</span><span class="cmd-arg">"R"</span><span style="color:var(--text-dim)">, </span><span class="cmd-arg">"Python"</span><span style="color:var(--text-dim)">, </span><span class="cmd-arg">"SQL"</span><span style="color:var(--text-dim)">, </span><span class="cmd-arg">...</span><span style="color:var(--text-dim)">)</span>
+  </div>
+
+  <div class="section">
+    <div class="skills-grid">
+      <!-- Add or remove skill tags as needed -->
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">Machine Learning</span>
+      <span class="skill-tag">SQL</span>
+      <span class="skill-tag">Data Analysis</span>
+      <span class="skill-tag">React</span>
+      <span class="skill-tag">Product Thinking</span>
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="cmd-line">
+    <span class="prompt-dollar">&gt;</span>
+    <span class="cmd-name">find_me</span><span style="color:var(--text-dim)">(</span><span class="cmd-arg">where = "online"</span><span style="color:var(--text-dim)">)</span>
+  </div>
+
+  <div class="section">
+    <div class="link-row">
+      <a href="https://linkedin.com/in/sanikatipre" target="_blank">linkedin</a>
+      <a href="#" target="_blank">github</a>
+      <a href="#" target="_blank">resume</a>
+      <a href="mailto:you@email.com">email</a>
+    </div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cmd-line" style="margin-top: 2.5rem;">
+    <span class="prompt-dollar">&gt;</span>
+    <span class="cursor"></span>
+  </div>
+
+</main>
+
+</body>
+</html>
